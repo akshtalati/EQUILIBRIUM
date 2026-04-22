@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: equilibrium-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/equilibrium}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: ${RABBIT_PORT:5672}
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:change-me-to-very-long-secret-for-prod}
+    access-token-minutes: 30
+    refresh-token-days: 7
+  pricing:
+    alpha-vantage-api-key: ${ALPHA_VANTAGE_API_KEY:demo}
+    refresh-cron: "0 */5 * * * *"
+  rebalancing:
+    drift-threshold: 0.02
